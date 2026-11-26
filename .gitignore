@@ -1,0 +1,26 @@
+# Rust build output
+/target/
+
+# Release bundles and build artifacts
+/dist/
+*.tar.gz
+
+# Bundled model/runtime assets are distributed separately
+/models/
+*.onnx
+*.so
+*.so.*
+
+# Local configuration and Python environments
+.env
+local.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Editor/OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

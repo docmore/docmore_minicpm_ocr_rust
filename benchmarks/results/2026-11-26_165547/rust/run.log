@@ -1,0 +1,49 @@
+benchmark output: D:\Projects\docmore-projects\docmore_minicpm_ocr_rust\benchmarks\results\2026-11-26_165547\rust
+base URL: http://127.0.0.1:7260
+image: D:\Projects\docmore-projects\test_files\1.jpg (759x1024, 57889 bytes)
+health: {'status': 'ok', 'backend': 'minicpm-ocr-doc', 'upstream': 'http://127.0.0.1:18016/v1', 'layout_available': True}
+advertised models: ['minicpm-ocr-doc', 'minicpm-ocr-table', 'minicpm-ocr-text', 'minicpm-ocr-formula', 'minicpm-ocr-seal', 'minicpm-ocr-chart']
+warmup: POST /v1/parse (minicpm-ocr-doc)
+warmup: status=200 latency=5077 ms
+functional checks
+  health                 GET  /health                      status=200 expected=200 latency=1 ms
+  models_v1              GET  /v1/models                   status=200 expected=200 latency=1 ms
+  models_alias           GET  /models                      status=200 expected=200 latency=1 ms
+  parse_get_405          GET  /v1/parse                    status=405 expected=405 latency=1 ms
+  parse_alias_get_405    GET  /parse                       status=405 expected=405 latency=1 ms
+  parse_post_v1          POST /v1/parse                    status=200 expected=200 latency=2810 ms
+  parse_post_alias       POST /parse                       status=200 expected=200 latency=2799 ms
+  chat_post_v1           POST /v1/chat/completions         status=200 expected=200 latency=2884 ms
+  chat_post_alias        POST /chat/completions            status=200 expected=200 latency=2723 ms
+parse_alias        minicpm-ocr-doc          c=3 n=3 ok=3/3 rps=0.28 p50=10060 ms p95=10805 ms
+parse_alias        minicpm-ocr-table        c=3 n=3 ok=3/3 rps=0.09 p50=34526 ms p95=34526 ms
+parse_alias        minicpm-ocr-text         c=3 n=3 ok=3/3 rps=0.09 p50=34774 ms p95=34774 ms
+parse_alias        minicpm-ocr-formula      c=3 n=3 ok=3/3 rps=0.08 p50=39544 ms p95=39544 ms
+parse_alias        minicpm-ocr-seal         c=3 n=3 ok=3/3 rps=0.10 p50=29796 ms p95=29797 ms
+parse_alias        minicpm-ocr-chart        c=3 n=3 ok=3/3 rps=0.08 p50=35718 ms p95=35722 ms
+chat_alias         minicpm-ocr-doc          c=3 n=3 ok=3/3 rps=0.20 p50=13564 ms p95=14930 ms
+chat_alias         minicpm-ocr-table        c=3 n=3 ok=3/3 rps=0.07 p50=45682 ms p95=45683 ms
+chat_alias         minicpm-ocr-text         c=3 n=3 ok=3/3 rps=0.07 p50=44418 ms p95=44420 ms
+chat_alias         minicpm-ocr-formula      c=3 n=3 ok=3/3 rps=0.06 p50=48140 ms p95=48144 ms
+chat_alias         minicpm-ocr-seal         c=3 n=3 ok=3/3 rps=0.07 p50=40178 ms p95=40178 ms
+chat_alias         minicpm-ocr-chart        c=3 n=3 ok=3/3 rps=0.07 p50=42851 ms p95=42851 ms
+health_load        -                        c=1 n=100 ok=100/100 rps=1105.59 p50=1 ms p95=1 ms
+health_load        -                        c=16 n=100 ok=100/100 rps=793.43 p50=15 ms p95=43 ms
+health_load        -                        c=64 n=100 ok=100/100 rps=821.83 p50=52 ms p95=106 ms
+models_load        -                        c=1 n=100 ok=100/100 rps=1006.89 p50=1 ms p95=1 ms
+models_load        -                        c=16 n=100 ok=100/100 rps=829.92 p50=12 ms p95=45 ms
+models_load        -                        c=64 n=100 ok=100/100 rps=791.97 p50=59 ms p95=109 ms
+parse_load_doc     minicpm-ocr-doc          c=1 n=4 ok=4/4 rps=0.28 p50=3497 ms p95=3836 ms
+parse_load_doc     minicpm-ocr-doc          c=4 n=4 ok=4/4 rps=0.18 p50=16642 ms p95=22012 ms
+parse_load_doc     minicpm-ocr-doc          c=8 n=4 ok=4/4 rps=0.22 p50=13345 ms p95=18325 ms
+parse_load_table   minicpm-ocr-table        c=1 n=4 ok=4/4 rps=0.13 p50=4876 ms p95=16166 ms
+parse_load_table   minicpm-ocr-table        c=4 n=4 ok=4/4 rps=0.09 p50=46998 ms p95=47000 ms
+parse_load_table   minicpm-ocr-table        c=8 n=4 ok=4/4 rps=0.13 p50=30597 ms p95=31021 ms
+chat_load_doc      minicpm-ocr-doc          c=1 n=4 ok=4/4 rps=0.37 p50=2658 ms p95=2783 ms
+chat_load_doc      minicpm-ocr-doc          c=4 n=4 ok=4/4 rps=0.25 p50=13759 ms p95=16034 ms
+chat_load_doc      minicpm-ocr-doc          c=8 n=4 ok=4/4 rps=0.29 p50=11366 ms p95=14025 ms
+
+saved: D:\Projects\docmore-projects\docmore_minicpm_ocr_rust\benchmarks\results\2026-11-26_165547\rust\summary.json
+saved: D:\Projects\docmore-projects\docmore_minicpm_ocr_rust\benchmarks\results\2026-11-26_165547\rust\summary.md
+saved: D:\Projects\docmore-projects\docmore_minicpm_ocr_rust\benchmarks\results\2026-11-26_165547\rust\requests.csv
+saved: D:\Projects\docmore-projects\docmore_minicpm_ocr_rust\benchmarks\results\2026-11-26_165547\rust\run.log

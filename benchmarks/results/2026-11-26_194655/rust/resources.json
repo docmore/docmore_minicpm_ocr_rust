@@ -1,0 +1,21 @@
+{
+  "label": "rust",
+  "duration_s": 512.768,
+  "samples": 466,
+  "mean_cpu_cores": 0.726,
+  "peak_cpu_cores": 15.667,
+  "cpu_time_s": 384.297,
+  "mean_rss_mb": 1022.72,
+  "peak_rss_mb": 1050.99,
+  "peak_vms_mb": 1270.58,
+  "peak_threads": 76,
+  "peak_handles": 238,
+  "host_mean_cpu_pct": 64.13,
+  "host_peak_mem_used_mb": 29000.96,
+  "upstream_mean_cpu_cores": 15.138,
+  "upstream_peak_rss_mb": 2559.62,
+  "gpu_mean_util_pct": 0.0,
+  "gpu_peak_util_pct": 0.0,
+  "gpu_peak_mem_used_mb": 21.0,
+  "gpu_mem_total_mb": 8151.0
+}

@@ -1,0 +1,1087 @@
+{
+  "timestamp": "2026-11-26_194658",
+  "base_url": "http://127.0.0.1:8174",
+  "health": {
+    "status": "ok",
+    "backend": "minicpm-ocr-doc",
+    "upstream": "http://127.0.0.1:18016/v1",
+    "layout_available": true
+  },
+  "advertised_models": [
+    "minicpm-ocr-doc",
+    "minicpm-ocr-table",
+    "minicpm-ocr-text",
+    "minicpm-ocr-formula",
+    "minicpm-ocr-seal",
+    "minicpm-ocr-chart"
+  ],
+  "expected_models": [
+    "minicpm-ocr-doc",
+    "minicpm-ocr-table",
+    "minicpm-ocr-text",
+    "minicpm-ocr-formula",
+    "minicpm-ocr-seal",
+    "minicpm-ocr-chart"
+  ],
+  "image": {
+    "path": "D:\\Projects\\docmore-projects\\test_files\\1.jpg",
+    "width": 759,
+    "height": 1024,
+    "bytes": 57889,
+    "sha256": "ab586073c7695fd33bb61facd8fff8ad4e40f57821b9d13a1c8d82fd613d4a22"
+  },
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.3",
+  "httpx": "0.28.1",
+  "server_load_profile": {
+    "MAX_WORKERS": 8,
+    "MAX_CONCURRENT": 8
+  },
+  "warmup": {
+    "case": "warmup",
+    "endpoint": "/v1/parse",
+    "method": "POST",
+    "model": "minicpm-ocr-doc",
+    "concurrency": 1,
+    "request_index": 0,
+    "status": 200,
+    "latency_ms": 5315.66,
+    "ok": true,
+    "response_bytes": 22648,
+    "pages": 1,
+    "blocks": 6,
+    "returned_model": "minicpm-ocr-doc",
+    "content_chars": null,
+    "error": ""
+  },
+  "smoke": [
+    {
+      "name": "health",
+      "method": "GET",
+      "path": "/health",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "latency_ms": 1.82,
+      "error": ""
+    },
+    {
+      "name": "models_v1",
+      "method": "GET",
+      "path": "/v1/models",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "latency_ms": 1.34,
+      "error": ""
+    },
+    {
+      "name": "models_alias",
+      "method": "GET",
+      "path": "/models",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "latency_ms": 1.64,
+      "error": ""
+    },
+    {
+      "name": "parse_get_405",
+      "method": "GET",
+      "path": "/v1/parse",
+      "expected": 405,
+      "status": 405,
+      "ok": true,
+      "latency_ms": 1.17,
+      "error": "HTTP 405: {\"error\":{\"message\":\"use POST for /v1/parse\",\"type\":\"invalid_request_error\",\"param\":\"method\",\"code\":\"method_not_allowed\"}}"
+    },
+    {
+      "name": "parse_alias_get_405",
+      "method": "GET",
+      "path": "/parse",
+      "expected": 405,
+      "status": 405,
+      "ok": true,
+      "latency_ms": 1.05,
+      "error": "HTTP 405: {\"error\":{\"message\":\"use POST for /v1/parse\",\"type\":\"invalid_request_error\",\"param\":\"method\",\"code\":\"method_not_allowed\"}}"
+    },
+    {
+      "name": "parse_post_v1",
+      "method": "POST",
+      "path": "/v1/parse",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "latency_ms": 2924.7,
+      "error": ""
+    },
+    {
+      "name": "parse_post_alias",
+      "method": "POST",
+      "path": "/parse",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "latency_ms": 2496.19,
+      "error": ""
+    },
+    {
+      "name": "chat_post_v1",
+      "method": "POST",
+      "path": "/v1/chat/completions",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "latency_ms": 2512.57,
+      "error": ""
+    },
+    {
+      "name": "chat_post_alias",
+      "method": "POST",
+      "path": "/chat/completions",
+      "expected": 200,
+      "status": 200,
+      "ok": true,
+      "latency_ms": 2550.79,
+      "error": ""
+    }
+  ],
+  "cases": [
+    {
+      "name": "parse_alias",
+      "endpoint": "/v1/parse",
+      "method": "POST",
+      "model": "minicpm-ocr-doc",
+      "concurrency": 3,
+      "requests": 3,
+      "wall_s": 10.3953,
+      "rps": 0.2886,
+      "success": 3,
+      "errors": 0,
+      "status_codes": {
+        "200": 3
+      },
+      "latency_ms": {
+        "min": 7519.95,
+        "mean": 9302.67,
+        "p50": 9993.58,
+        "p90": 10394.48,
+        "p95": 10394.48,
+        "p99": 10394.48,
+        "max": 10394.48
+      },
+      "avg_response_bytes": 22648.0,
+      "pages": [
+        1,
+        1,
+        1
+      ],
+      "blocks": [
+        6,
+        6,
+        6
+      ],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "parse_alias",
+      "endpoint": "/v1/parse",
+      "method": "POST",
+      "model": "minicpm-ocr-table",
+      "concurrency": 3,
+      "requests": 3,
+      "wall_s": 29.7068,
+      "rps": 0.101,
+      "success": 3,
+      "errors": 0,
+      "status_codes": {
+        "200": 3
+      },
+      "latency_ms": {
+        "min": 29705.57,
+        "mean": 29706.11,
+        "p50": 29706.18,
+        "p90": 29706.58,
+        "p95": 29706.58,
+        "p99": 29706.58,
+        "max": 29706.58
+      },
+      "avg_response_bytes": 1422.0,
+      "pages": [
+        1,
+        1,
+        1
+      ],
+      "blocks": [
+        1,
+        1,
+        1
+      ],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "parse_alias",
+      "endpoint": "/v1/parse",
+      "method": "POST",
+      "model": "minicpm-ocr-text",
+      "concurrency": 3,
+      "requests": 3,
+      "wall_s": 30.7315,
+      "rps": 0.0976,
+      "success": 3,
+      "errors": 0,
+      "status_codes": {
+        "200": 3
+      },
+      "latency_ms": {
+        "min": 30728.67,
+        "mean": 30729.71,
+        "p50": 30729.75,
+        "p90": 30730.72,
+        "p95": 30730.72,
+        "p99": 30730.72,
+        "max": 30730.72
+      },
+      "avg_response_bytes": 1089.0,
+      "pages": [
+        1,
+        1,
+        1
+      ],
+      "blocks": [
+        1,
+        1,
+        1
+      ],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "parse_alias",
+      "endpoint": "/v1/parse",
+      "method": "POST",
+      "model": "minicpm-ocr-formula",
+      "concurrency": 3,
+      "requests": 3,
+      "wall_s": 36.1689,
+      "rps": 0.0829,
+      "success": 3,
+      "errors": 0,
+      "status_codes": {
+        "200": 3
+      },
+      "latency_ms": {
+        "min": 36111.79,
+        "mean": 36131.78,
+        "p50": 36115.13,
+        "p90": 36168.42,
+        "p95": 36168.42,
+        "p99": 36168.42,
+        "max": 36168.42
+      },
+      "avg_response_bytes": 1696.0,
+      "pages": [
+        1,
+        1,
+        1
+      ],
+      "blocks": [
+        1,
+        1,
+        1
+      ],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "parse_alias",
+      "endpoint": "/v1/parse",
+      "method": "POST",
+      "model": "minicpm-ocr-seal",
+      "concurrency": 3,
+      "requests": 3,
+      "wall_s": 25.5541,
+      "rps": 0.1174,
+      "success": 3,
+      "errors": 0,
+      "status_codes": {
+        "200": 3
+      },
+      "latency_ms": {
+        "min": 25549.82,
+        "mean": 25551.87,
+        "p50": 25552.34,
+        "p90": 25553.45,
+        "p95": 25553.45,
+        "p99": 25553.45,
+        "max": 25553.45
+      },
+      "avg_response_bytes": 619.0,
+      "pages": [
+        1,
+        1,
+        1
+      ],
+      "blocks": [
+        1,
+        1,
+        1
+      ],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "parse_alias",
+      "endpoint": "/v1/parse",
+      "method": "POST",
+      "model": "minicpm-ocr-chart",
+      "concurrency": 3,
+      "requests": 3,
+      "wall_s": 29.5368,
+      "rps": 0.1016,
+      "success": 3,
+      "errors": 0,
+      "status_codes": {
+        "200": 3
+      },
+      "latency_ms": {
+        "min": 29531.91,
+        "mean": 29534.67,
+        "p50": 29535.35,
+        "p90": 29536.76,
+        "p95": 29536.76,
+        "p99": 29536.76,
+        "max": 29536.76
+      },
+      "avg_response_bytes": 1422.0,
+      "pages": [
+        1,
+        1,
+        1
+      ],
+      "blocks": [
+        1,
+        1,
+        1
+      ],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "chat_alias",
+      "endpoint": "/v1/chat/completions",
+      "method": "POST",
+      "model": "minicpm-ocr-doc",
+      "concurrency": 3,
+      "requests": 3,
+      "wall_s": 10.8322,
+      "rps": 0.277,
+      "success": 3,
+      "errors": 0,
+      "status_codes": {
+        "200": 3
+      },
+      "latency_ms": {
+        "min": 5602.52,
+        "mean": 8960.53,
+        "p50": 10448.11,
+        "p90": 10830.96,
+        "p95": 10830.96,
+        "p99": 10830.96,
+        "max": 10830.96
+      },
+      "avg_response_bytes": 508.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [
+        150,
+        150,
+        150
+      ],
+      "error_samples": []
+    },
+    {
+      "name": "chat_alias",
+      "endpoint": "/v1/chat/completions",
+      "method": "POST",
+      "model": "minicpm-ocr-table",
+      "concurrency": 3,
+      "requests": 3,
+      "wall_s": 29.6311,
+      "rps": 0.1012,
+      "success": 3,
+      "errors": 0,
+      "status_codes": {
+        "200": 3
+      },
+      "latency_ms": {
+        "min": 29629.97,
+        "mean": 29630.44,
+        "p50": 29630.63,
+        "p90": 29630.73,
+        "p95": 29630.73,
+        "p99": 29630.73,
+        "max": 29630.73
+      },
+      "avg_response_bytes": 574.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [
+        226,
+        226,
+        226
+      ],
+      "error_samples": []
+    },
+    {
+      "name": "chat_alias",
+      "endpoint": "/v1/chat/completions",
+      "method": "POST",
+      "model": "minicpm-ocr-text",
+      "concurrency": 3,
+      "requests": 3,
+      "wall_s": 29.3421,
+      "rps": 0.1022,
+      "success": 3,
+      "errors": 0,
+      "status_codes": {
+        "200": 3
+      },
+      "latency_ms": {
+        "min": 29337.74,
+        "mean": 29339.59,
+        "p50": 29338.95,
+        "p90": 29342.08,
+        "p95": 29342.08,
+        "p99": 29342.08,
+        "max": 29342.08
+      },
+      "avg_response_bytes": 454.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [
+        97,
+        97,
+        97
+      ],
+      "error_samples": []
+    },
+    {
+      "name": "chat_alias",
+      "endpoint": "/v1/chat/completions",
+      "method": "POST",
+      "model": "minicpm-ocr-formula",
+      "concurrency": 3,
+      "requests": 3,
+      "wall_s": 33.9018,
+      "rps": 0.0885,
+      "success": 3,
+      "errors": 0,
+      "status_codes": {
+        "200": 3
+      },
+      "latency_ms": {
+        "min": 33898.56,
+        "mean": 33900.2,
+        "p50": 33900.32,
+        "p90": 33901.72,
+        "p95": 33901.72,
+        "p99": 33901.72,
+        "max": 33901.72
+      },
+      "avg_response_bytes": 649.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [
+        259,
+        259,
+        259
+      ],
+      "error_samples": []
+    },
+    {
+      "name": "chat_alias",
+      "endpoint": "/v1/chat/completions",
+      "method": "POST",
+      "model": "minicpm-ocr-seal",
+      "concurrency": 3,
+      "requests": 3,
+      "wall_s": 25.5767,
+      "rps": 0.1173,
+      "success": 3,
+      "errors": 0,
+      "status_codes": {
+        "200": 3
+      },
+      "latency_ms": {
+        "min": 25574.54,
+        "mean": 25575.3,
+        "p50": 25575.23,
+        "p90": 25576.14,
+        "p95": 25576.14,
+        "p99": 25576.14,
+        "max": 25576.14
+      },
+      "avg_response_bytes": 306.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [
+        25,
+        25,
+        25
+      ],
+      "error_samples": []
+    },
+    {
+      "name": "chat_alias",
+      "endpoint": "/v1/chat/completions",
+      "method": "POST",
+      "model": "minicpm-ocr-chart",
+      "concurrency": 3,
+      "requests": 3,
+      "wall_s": 29.6119,
+      "rps": 0.1013,
+      "success": 3,
+      "errors": 0,
+      "status_codes": {
+        "200": 3
+      },
+      "latency_ms": {
+        "min": 29547.25,
+        "mean": 29590.08,
+        "p50": 29611.17,
+        "p90": 29611.81,
+        "p95": 29611.81,
+        "p99": 29611.81,
+        "max": 29611.81
+      },
+      "avg_response_bytes": 574.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [
+        226,
+        226,
+        226
+      ],
+      "error_samples": []
+    },
+    {
+      "name": "health_load",
+      "endpoint": "/health",
+      "method": "GET",
+      "model": "",
+      "concurrency": 1,
+      "requests": 100,
+      "wall_s": 0.1341,
+      "rps": 745.7388,
+      "success": 100,
+      "errors": 0,
+      "status_codes": {
+        "200": 100
+      },
+      "latency_ms": {
+        "min": 0.89,
+        "mean": 1.32,
+        "p50": 1.29,
+        "p90": 1.59,
+        "p95": 1.67,
+        "p99": 1.93,
+        "max": 2.02
+      },
+      "avg_response_bytes": 106.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "health_load",
+      "endpoint": "/health",
+      "method": "GET",
+      "model": "",
+      "concurrency": 16,
+      "requests": 100,
+      "wall_s": 0.1092,
+      "rps": 915.9589,
+      "success": 100,
+      "errors": 0,
+      "status_codes": {
+        "200": 100
+      },
+      "latency_ms": {
+        "min": 4.5,
+        "mean": 16.02,
+        "p50": 13.62,
+        "p90": 29.57,
+        "p95": 38.33,
+        "p99": 45.98,
+        "max": 50.11
+      },
+      "avg_response_bytes": 106.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "health_load",
+      "endpoint": "/health",
+      "method": "GET",
+      "model": "",
+      "concurrency": 64,
+      "requests": 100,
+      "wall_s": 0.1116,
+      "rps": 895.9795,
+      "success": 100,
+      "errors": 0,
+      "status_codes": {
+        "200": 100
+      },
+      "latency_ms": {
+        "min": 5.03,
+        "mean": 49.94,
+        "p50": 48.23,
+        "p90": 92.76,
+        "p95": 98.05,
+        "p99": 100.25,
+        "max": 104.14
+      },
+      "avg_response_bytes": 106.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "models_load",
+      "endpoint": "/v1/models",
+      "method": "GET",
+      "model": "",
+      "concurrency": 1,
+      "requests": 100,
+      "wall_s": 0.1463,
+      "rps": 683.4971,
+      "success": 100,
+      "errors": 0,
+      "status_codes": {
+        "200": 100
+      },
+      "latency_ms": {
+        "min": 1.02,
+        "mean": 1.44,
+        "p50": 1.41,
+        "p90": 1.74,
+        "p95": 1.8,
+        "p99": 2.19,
+        "max": 2.21
+      },
+      "avg_response_bytes": 462.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "models_load",
+      "endpoint": "/v1/models",
+      "method": "GET",
+      "model": "",
+      "concurrency": 16,
+      "requests": 100,
+      "wall_s": 0.104,
+      "rps": 961.8973,
+      "success": 100,
+      "errors": 0,
+      "status_codes": {
+        "200": 100
+      },
+      "latency_ms": {
+        "min": 4.54,
+        "mean": 15.05,
+        "p50": 11.98,
+        "p90": 29.7,
+        "p95": 32.63,
+        "p99": 44.25,
+        "max": 48.46
+      },
+      "avg_response_bytes": 462.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "models_load",
+      "endpoint": "/v1/models",
+      "method": "GET",
+      "model": "",
+      "concurrency": 64,
+      "requests": 100,
+      "wall_s": 0.1101,
+      "rps": 908.4831,
+      "success": 100,
+      "errors": 0,
+      "status_codes": {
+        "200": 100
+      },
+      "latency_ms": {
+        "min": 6.05,
+        "mean": 50.34,
+        "p50": 48.76,
+        "p90": 91.51,
+        "p95": 97.25,
+        "p99": 104.78,
+        "max": 107.51
+      },
+      "avg_response_bytes": 462.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "parse_load_doc",
+      "endpoint": "/v1/parse",
+      "method": "POST",
+      "model": "minicpm-ocr-doc",
+      "concurrency": 1,
+      "requests": 4,
+      "wall_s": 9.6176,
+      "rps": 0.4159,
+      "success": 4,
+      "errors": 0,
+      "status_codes": {
+        "200": 4
+      },
+      "latency_ms": {
+        "min": 2377.52,
+        "mean": 2404.35,
+        "p50": 2379.63,
+        "p90": 2463.81,
+        "p95": 2463.81,
+        "p99": 2463.81,
+        "max": 2463.81
+      },
+      "avg_response_bytes": 22648.0,
+      "pages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blocks": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "parse_load_doc",
+      "endpoint": "/v1/parse",
+      "method": "POST",
+      "model": "minicpm-ocr-doc",
+      "concurrency": 4,
+      "requests": 4,
+      "wall_s": 14.7444,
+      "rps": 0.2713,
+      "success": 4,
+      "errors": 0,
+      "status_codes": {
+        "200": 4
+      },
+      "latency_ms": {
+        "min": 6345.89,
+        "mean": 11143.76,
+        "p50": 8997.36,
+        "p90": 14743.85,
+        "p95": 14743.85,
+        "p99": 14743.85,
+        "max": 14743.85
+      },
+      "avg_response_bytes": 22648.0,
+      "pages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blocks": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "parse_load_doc",
+      "endpoint": "/v1/parse",
+      "method": "POST",
+      "model": "minicpm-ocr-doc",
+      "concurrency": 8,
+      "requests": 4,
+      "wall_s": 14.2069,
+      "rps": 0.2816,
+      "success": 4,
+      "errors": 0,
+      "status_codes": {
+        "200": 4
+      },
+      "latency_ms": {
+        "min": 6099.41,
+        "mean": 11383.25,
+        "p50": 11061.21,
+        "p90": 14206.8,
+        "p95": 14206.8,
+        "p99": 14206.8,
+        "max": 14206.8
+      },
+      "avg_response_bytes": 22648.0,
+      "pages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blocks": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "parse_load_table",
+      "endpoint": "/v1/parse",
+      "method": "POST",
+      "model": "minicpm-ocr-table",
+      "concurrency": 1,
+      "requests": 4,
+      "wall_s": 23.5779,
+      "rps": 0.1697,
+      "success": 4,
+      "errors": 0,
+      "status_codes": {
+        "200": 4
+      },
+      "latency_ms": {
+        "min": 3814.32,
+        "mean": 5894.43,
+        "p50": 3857.55,
+        "p90": 11983.44,
+        "p95": 11983.44,
+        "p99": 11983.44,
+        "max": 11983.44
+      },
+      "avg_response_bytes": 1422.0,
+      "pages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blocks": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "parse_load_table",
+      "endpoint": "/v1/parse",
+      "method": "POST",
+      "model": "minicpm-ocr-table",
+      "concurrency": 4,
+      "requests": 4,
+      "wall_s": 30.9294,
+      "rps": 0.1293,
+      "success": 4,
+      "errors": 0,
+      "status_codes": {
+        "200": 4
+      },
+      "latency_ms": {
+        "min": 30447.54,
+        "mean": 30806.28,
+        "p50": 30922.02,
+        "p90": 30928.72,
+        "p95": 30928.72,
+        "p99": 30928.72,
+        "max": 30928.72
+      },
+      "avg_response_bytes": 1422.0,
+      "pages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blocks": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "parse_load_table",
+      "endpoint": "/v1/parse",
+      "method": "POST",
+      "model": "minicpm-ocr-table",
+      "concurrency": 8,
+      "requests": 4,
+      "wall_s": 23.7214,
+      "rps": 0.1686,
+      "success": 4,
+      "errors": 0,
+      "status_codes": {
+        "200": 4
+      },
+      "latency_ms": {
+        "min": 23394.66,
+        "mean": 23557.4,
+        "p50": 23395.25,
+        "p90": 23720.47,
+        "p95": 23720.47,
+        "p99": 23720.47,
+        "max": 23720.47
+      },
+      "avg_response_bytes": 1422.0,
+      "pages": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "blocks": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "content_chars": [],
+      "error_samples": []
+    },
+    {
+      "name": "chat_load_doc",
+      "endpoint": "/v1/chat/completions",
+      "method": "POST",
+      "model": "minicpm-ocr-doc",
+      "concurrency": 1,
+      "requests": 4,
+      "wall_s": 9.6409,
+      "rps": 0.4149,
+      "success": 4,
+      "errors": 0,
+      "status_codes": {
+        "200": 4
+      },
+      "latency_ms": {
+        "min": 2341.83,
+        "mean": 2410.18,
+        "p50": 2410.79,
+        "p90": 2452.83,
+        "p95": 2452.83,
+        "p99": 2452.83,
+        "max": 2452.83
+      },
+      "avg_response_bytes": 508.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "error_samples": []
+    },
+    {
+      "name": "chat_load_doc",
+      "endpoint": "/v1/chat/completions",
+      "method": "POST",
+      "model": "minicpm-ocr-doc",
+      "concurrency": 4,
+      "requests": 4,
+      "wall_s": 13.8601,
+      "rps": 0.2886,
+      "success": 4,
+      "errors": 0,
+      "status_codes": {
+        "200": 4
+      },
+      "latency_ms": {
+        "min": 6365.2,
+        "mean": 10382.92,
+        "p50": 8110.65,
+        "p90": 13859.07,
+        "p95": 13859.07,
+        "p99": 13859.07,
+        "max": 13859.07
+      },
+      "avg_response_bytes": 508.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "error_samples": []
+    },
+    {
+      "name": "chat_load_doc",
+      "endpoint": "/v1/chat/completions",
+      "method": "POST",
+      "model": "minicpm-ocr-doc",
+      "concurrency": 8,
+      "requests": 4,
+      "wall_s": 16.5797,
+      "rps": 0.2413,
+      "success": 4,
+      "errors": 0,
+      "status_codes": {
+        "200": 4
+      },
+      "latency_ms": {
+        "min": 6356.13,
+        "mean": 13094.58,
+        "p50": 12972.21,
+        "p90": 16578.43,
+        "p95": 16578.43,
+        "p99": 16578.43,
+        "max": 16578.43
+      },
+      "avg_response_bytes": 508.0,
+      "pages": [],
+      "blocks": [],
+      "content_chars": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "error_samples": []
+    }
+  ],
+  "totals": {
+    "load_requests": 672,
+    "load_errors": 0,
+    "smoke_checks": 9,
+    "smoke_failures": 0
+  }
+}

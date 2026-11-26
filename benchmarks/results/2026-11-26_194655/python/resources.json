@@ -1,0 +1,21 @@
+{
+  "label": "python",
+  "duration_s": 497.324,
+  "samples": 431,
+  "mean_cpu_cores": 0.674,
+  "peak_cpu_cores": 20.571,
+  "cpu_time_s": 359.531,
+  "mean_rss_mb": 2363.17,
+  "peak_rss_mb": 2751.64,
+  "peak_vms_mb": 4751.26,
+  "peak_threads": 118,
+  "peak_handles": 901,
+  "host_mean_cpu_pct": 58.96,
+  "host_peak_mem_used_mb": 29242.02,
+  "upstream_mean_cpu_cores": 15.099,
+  "upstream_peak_rss_mb": 2290.4,
+  "gpu_mean_util_pct": 0.0,
+  "gpu_peak_util_pct": 0.0,
+  "gpu_peak_mem_used_mb": 114.0,
+  "gpu_mem_total_mb": 8151.0
+}
